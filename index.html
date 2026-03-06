@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f25c54">
+  <meta name="description" content="A personal to-do list progressive web app with offline support and reminders.">
+  <title>Momentum Tasks</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Personal Planner</p>
+        <h1>Momentum Tasks</h1>
+        <p class="hero-copy">Track work, errands, and deadlines in one fast offline-friendly app.</p>
+      </div>
+
+      <div class="hero-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span class="theme-toggle__sun">Light</span>
+          <span class="theme-toggle__moon">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Two-panel layout collapses to a single column on small screens. -->
+    <main class="main-grid">
+      <section class="panel panel-form">
+        <div class="panel-heading">
+          <h2 id="formTitle">Add Task</h2>
+          <p>Create or update a task with a deadline and priority.</p>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input type="hidden" id="taskId">
+
+          <label class="field">
+            <span>Title</span>
+            <input id="title" name="title" type="text" maxlength="80" placeholder="Finish project proposal" required>
+          </label>
+
+          <label class="field">
+            <span>Description</span>
+            <textarea id="description" name="description" rows="4" maxlength="240" placeholder="Add notes, checklist items, or context."></textarea>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Due date and time</span>
+              <input id="dueDate" name="dueDate" type="datetime-local" required>
+            </label>
+
+            <label class="field">
+              <span>Priority</span>
+              <select id="priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="saveTaskBtn">Save Task</button>
+            <button class="btn btn-secondary hidden" type="button" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel-list">
+        <div class="panel-heading panel-heading--split">
+          <div>
+            <h2>Your Tasks</h2>
+            <p id="taskSummary">0 tasks total</p>
+          </div>
+
+          <button class="install-hint" id="installHint" type="button" hidden>
+            Installable on supported browsers.
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="Search tasks">
+          </div>
+
+          <div class="filters" role="tablist" aria-label="Task filters">
+            <button class="filter-chip active" type="button" data-filter="all">All</button>
+            <button class="filter-chip" type="button" data-filter="pending">Pending</button>
+            <button class="filter-chip" type="button" data-filter="completed">Completed</button>
+          </div>
+        </div>
+
+        <div id="taskList" class="task-list" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state">
+          <h3>No tasks yet</h3>
+          <p>Use the form or the + button to create your first reminder.</p>
+        </div>
+      </section>
+    </main>
+
+    <button id="fab" class="fab" type="button" aria-label="Add task">+</button>
+  </div>
+
+  <!-- Template keeps task card rendering lightweight in vanilla JavaScript. -->
+  <template id="taskCardTemplate">
+    <article class="task-card">
+      <div class="task-card__stripe"></div>
+      <div class="task-card__content">
+        <div class="task-card__top">
+          <div>
+            <div class="task-card__meta">
+              <span class="priority-badge"></span>
+              <span class="task-status"></span>
+            </div>
+            <h3 class="task-title"></h3>
+          </div>
+
+          <label class="complete-toggle">
+            <input class="complete-checkbox" type="checkbox">
+            <span>Done</span>
+          </label>
+        </div>
+
+        <p class="task-description"></p>
+
+        <div class="task-card__bottom">
+          <div class="task-due"></div>
+          <div class="task-actions">
+            <button class="icon-btn edit-btn" type="button">Edit</button>
+            <button class="icon-btn delete-btn" type="button">Delete</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
